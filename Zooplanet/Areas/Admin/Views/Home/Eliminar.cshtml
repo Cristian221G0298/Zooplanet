@@ -1,0 +1,21 @@
+﻿@model Zooplanet.Areas.Admin.Models.ViewModels.EliminarViewModel
+@{
+	Layout = "LayoutAdmin";
+}
+
+<article class="admin-card">
+    <h2 class="admin-title">Eliminar Especie</h2>
+    <form class="admin-form" method="post" action="/Admin/Home/Eliminar">
+        <input type="hidden" id="id" name="Id" value="@Model.Id" />
+        <section style="text-align: center; margin: 2rem 0;">
+            <h3 style="color: #d32f2f; margin-bottom: 1rem;">¿Estás seguro de eliminar esta especie?</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>@Model.Nombre</strong></p>
+            <p style="color: var(--text-color); margin-bottom: 2rem;">Clase: @Model.Clase</p>
+        </section>
+
+        <section class="btn-group">
+            <button class="btn btn-danger">Confirmar Eliminación</button>
+            <a href="/Admin/Home/Index" class="btn btn-secondary">Cancelar</a>
+        </section>
+	</form>
+</article>
